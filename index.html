@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MenuPro - Restaurant Menu Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app" id="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🍽️</div>
+            <div>
+                <h2>MenuPro</h2>
+                <span>Restaurant Manager</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="nav-menu">
+            <button class="nav-item active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </button>
+            <button class="nav-item" data-page="categories">
+                <span>▤</span> Categories
+            </button>
+            <button class="nav-item" data-page="items">
+                <span>🍲</span> Menu Items
+            </button>
+            <button class="nav-item" data-page="digital">
+                <span>▣</span> Digital Menu
+            </button>
+            <button class="nav-item" data-page="pricing">
+                <span>₹</span> Pricing
+            </button>
+            <button class="nav-item" data-page="inventory">
+                <span>▥</span> Inventory
+            </button>
+            <button class="nav-item" data-page="analytics">
+                <span>▥</span> Analytics
+            </button>
+            <button class="nav-item" data-page="reports">
+                <span>▧</span> Reports
+            </button>
+            <button class="nav-item" data-page="versions">
+                <span>◷</span> Version History
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="nav-item" id="themeToggle">
+                <span>◐</span> Dark Mode
+            </button>
+            <button class="nav-item" data-page="login">
+                <span>♙</span> Login / Account
+            </button>
+            <div class="profile">
+                <div class="avatar">M</div>
+                <div class="profile-text">
+                    <strong id="profileName">Menu Admin</strong>
+                    <span id="profileRole">Administrator</span>
+                </div>
+                <button id="logoutBtn" class="icon-button" title="Logout">↪</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <main class="main-area">
+        <header class="topbar">
+            <button id="mobileMenuBtn" class="icon-button mobile-menu">☰</button>
+            <div class="breadcrumb">
+                <span>MenuPro</span>
+                <span> / </span>
+                <strong id="pageTitle">Dashboard</strong>
+            </div>
+
+            <div class="topbar-right">
+                <div class="date-display" id="currentDate"></div>
+                <div class="top-avatar">M</div>
+            </div>
+        </header>
+
+        <div class="content" id="content">
+
+            <!-- DASHBOARD -->
+            <section class="page active" id="page-dashboard">
+                <div class="page-heading">
+                    <div>
+                        <h1>Good day! 👋</h1>
+                        <p>Here's what's happening with your restaurant today.</p>
+                    </div>
+                    <button class="primary-btn" data-page="items">＋ Add New Item</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon rose">🍽️</div>
+                        <div class="stat-label">Total Menu Items</div>
+                        <div class="stat-value" id="statItems">0</div>
+                        <div class="stat-note">All listed menu items</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple">▤</div>
+                        <div class="stat-label">Categories</div>
+                        <div class="stat-value" id="statCategories">0</div>
+                        <div class="stat-note">Menu categories</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">✓</div>
+                        <div class="stat-label">Available Items</div>
+                        <div class="stat-value" id="statAvailable">0</div>
+                        <div class="stat-note">Currently available</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange">⚠</div>
+                        <div class="stat-label">Low Stock</div>
+                        <div class="stat-value" id="statLowStock">0</div>
+                        <div class="stat-note">Items need attention</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Popular Menu Items</h3>
+                                <p>Your featured dishes</p>
+                            </div>
+                            <button class="text-btn" data-page="items">View All →</button>
+                        </div>
+                        <div id="popularItems" class="popular-list"></div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Category Overview</h3>
+                                <p>Items by category</p>
+                            </div>
+                        </div>
+                        <div id="categoryOverview" class="category-overview"></div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                <div>
+                    <h3>Recent Menu Items</h3>
+                    <p>Recently added to your menu</p>
+                </div>
+                <button class="text-btn" data-page="items">Manage Items →</button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ITEM</th>
+                                    <th>CATEGORY</th>
+                                    <th>PRICE</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentItemsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CATEGORIES -->
+            <section class="page" id="page-categories">
+                <div class="page-heading">
+                    <div>
+                        <h1>Category Management</h1>
+                        <p>Create and organize your menu categories.</p>
+                    </div>
+                    <button class="primary-btn" id="addCategoryBtn">＋ Add Category</button>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Your Categories</h3>
+                        <span id="categoryCountLabel" class="count-label"></span>
+                    </div>
+                    <div id="categoryCards" class="category-grid"></div>
+                </div>
+            </section>
+
+            <!-- ITEMS -->
+            <section class="page" id="page-items">
+                <div class="page-heading">
+                    <div>
+                        <h1>Menu Item Management</h1>
+                        <p>Add, edit and manage your restaurant dishes.</p>
+                    </div>
+                    <button class="primary-btn" id="addItemBtn">＋ Add Menu Item</button>
+                </div>
+
+                <div class="panel">
+                    <div class="toolbar">
+                        <input type="search" id="itemSearch" placeholder="🔍 Search menu items...">
+                        <select id="itemCategoryFilter">
+                            <option value="all">All Categories</option>
+                        </select>
+                        <select id="itemStatusFilter">
+                            <option value="all">All Statuses</option>
+                            <option value="Available">Available</option>
+                            <option value="Limited Stock">Limited Stock</option>
+                            <option value="Out of Stock">Out of Stock</option>
+                        </select>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>MENU ITEM</th>
+                                    <th>CATEGORY</th>
+                                    <th>PRICE</th>
+                                    <th>INVENTORY</th>
+                                    <th>STATUS</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="itemsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DIGITAL MENU -->
+            <section class="page" id="page-digital">
+                <div class="page-heading">
+                    <div>
+                        <h1>Digital Menu Display</h1>
+                        <p>Customer-facing menu preview.</p>
+                    </div>
+                    <button class="primary-btn" id="printMenuBtn">⎙ Print Menu</button>
+                </div>
+
+                <div class="digital-banner">
+                    <div>
+                        <h2>Our Menu</h2>
+                        <p>Freshly prepared, made with love.</p>
+                    </div>
+                    <span>🍴</span>
+                </div>
+
+                <div class="toolbar">
+                    <input type="search" id="digitalSearch" placeholder="🔍 Find a dish...">
+                    <select id="digitalCategoryFilter">
+                        <option value="all">All Categories</option>
+                    </select>
+                </div>
+                <div id="digitalMenu" class="digital-menu"></div>
+            </section>
+
+            <!-- PRICING -->
+            <section class="page" id="page-pricing">
+                <div class="page-heading">
+                    <div>
+                        <h1>Pricing Management</h1>
+                        <p>Manage prices, offers and discounts.</p>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Price List</h3>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ITEM</th>
+                                    <th>BASE PRICE</th>
+                                    <th>DISCOUNT (%)</th>
+                                    <th>FINAL PRICE</th>
+                                    <th>UPDATE</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pricingTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INVENTORY -->
+            <section class="page" id="page-inventory">
+                <div class="page-heading">
+                    <div>
+                        <h1>Inventory Tracking</h1>
+                        <p>Monitor stock levels and manage inventory alerts.</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Tracked Items</div>
+                        <div class="stat-value" id="inventoryTracked">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Low Stock Alerts</div>
+                        <div class="stat-value" id="inventoryLow">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Out of Stock</div>
+                        <div class="stat-value" id="inventoryOut">0</div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Stock Overview</h3>
+                        <span class="warning-text">⚠ Low stock is 5 or less</span>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ITEM</th>
+                                    <th>QUANTITY</th>
+                                    <th>STOCK STATUS</th>
+                                    <th>UPDATE STOCK</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventoryTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ANALYTICS -->
+            <section class="page" id="page-analytics">
+                <div class="page-heading">
+                    <div>
+                        <h1>Menu Analytics</h1>
+                        <p>Menu distribution and performance overview.</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Menu Items</div>
+                        <div class="stat-value" id="analyticsItems">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Average Price</div>
+                        <div class="stat-value" id="analyticsAverage">₹0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Vegetarian</div>
+                        <div class="stat-value" id="analyticsVeg">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Non-Vegetarian</div>
+                        <div class="stat-value" id="analyticsNonVeg">0</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="panel">
+                        <div class="panel-header"><h3>Category Distribution</h3></div>
+                        <div id="analyticsCategories" class="analytics-bars"></div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-header"><h3>Dietary Distribution</h3></div>
+                        <div id="dietAnalytics" class="diet-analytics"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REPORTS -->
+            <section class="page" id="page-reports">
+                <div class="page-heading">
+                    <div>
+                        <h1>Reports</h1>
+                        <p>Generate menu and inventory reports.</p>
+                    </div>
+                    <button class="primary-btn" id="exportReportBtn">⬇ Export CSV</button>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Items</div>
+                        <div class="stat-value" id="reportItems">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Menu Value</div>
+                        <div class="stat-value" id="reportValue">₹0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Categories</div>
+                        <div class="stat-value" id="reportCategories">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Unavailable</div>
+                        <div class="stat-value" id="reportUnavailable">0</div>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-header"><h3>Menu Report</h3></div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ITEM</th>
+                                    <th>CATEGORY</th>
+                                    <th>PRICE</th>
+                                    <th>STOCK</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VERSION HISTORY -->
+            <section class="page" id="page-versions">
+                <div class="page-heading">
+                    <div>
+                        <h1>Menu Version History</h1>
+                        <p>Track saved menu changes.</p>
+                    </div>
+                    <button class="primary-btn" id="saveVersionBtn">＋ Save Current Version</button>
+                </div>
+                <div class="panel">
+                    <div class="panel-header"><h3>Saved Versions</h3></div>
+                    <div id="versionList" class="version-list"></div>
+                </div>
+            </section>
+
+            <!-- LOGIN -->
+            <section class="page" id="page-login">
+                <div class="page-heading">
+                    <div>
+                        <h1>Login / Register</h1>
+                        <p>Set the account name and role for this demo.</p>
+                    </div>
+                </div>
+                <div class="panel login-panel">
+                    <form id="loginForm">
+                        <label>Name</label>
+                        <input id="loginName" placeholder="Enter your name" required>
+                        <label>Role</label>
+                        <select id="loginRole">
+                            <option>Admin</option>
+                            <option>Manager</option>
+                            <option>Staff</option>
+                        </select>
+                        <button class="primary-btn full-width" type="submit">Login</button>
+                    </form>
+                    <p class="helper-text">Demo login only. This does not use a real password or server authentication.</p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<!-- CATEGORY MODAL -->
+<div class="modal-overlay" id="categoryModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 id="categoryModalTitle">Add Category</h2>
+            <button class="close-btn" data-close="categoryModal">×</button>
+        </div>
+        <form id="categoryForm">
+            <input type="hidden" id="categoryEditId">
+            <label>Category Name</label>
+            <input id="categoryName" placeholder="e.g. Desserts" required>
+            <label>Emoji / Icon</label>
+            <input id="categoryEmoji" placeholder="🍰" maxlength="5">
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" data-close="categoryModal">Cancel</button>
+                <button type="submit" class="primary-btn">Save Category</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MENU ITEM MODAL -->
+<div class="modal-overlay" id="itemModal">
+    <div class="modal large-modal">
+        <div class="modal-header">
+            <h2 id="itemModalTitle">Add Menu Item</h2>
+            <button class="close-btn" data-close="itemModal">×</button>
+        </div>
+        <form id="itemForm">
+            <input type="hidden" id="itemEditId">
+
+            <div class="form-grid">
+                <div>
+                    <label>Item Name *</label>
+                    <input id="itemName" placeholder="e.g. Paneer Butter Masala" required>
+                </div>
+                <div>
+                    <label>Category *</label>
+                    <select id="itemCategory" required></select>
+                </div>
+                <div>
+                    <label>Price (₹) *</label>
+                    <input type="number" id="itemPrice" min="0" step="0.01" required>
+                </div>
+                <div>
+                    <label>Discount (%)</label>
+                    <input type="number" id="itemDiscount" min="0" max="100" value="0">
+                </div>
+                <div>
+                    <label>Stock Quantity</label>
+                    <input type="number" id="itemStock" min="0" value="20">
+                </div>
+                <div>
+                    <label>Status</label>
+                    <select id="itemStatus">
+                        <option>Available</option>
+                        <option>Limited Stock</option>
+                        <option>Out of Stock</option>
+                    </select>
+                </div>
+                <div class="form-full">
+                    <label>Image URL (optional)</label>
+                    <input id="itemImage" type="url" placeholder="https://example.com/food.jpg">
+                </div>
+                <div class="form-full">
+                    <label>Description</label>
+                    <textarea id="itemDescription" rows="3" placeholder="Describe this menu item..."></textarea>
+                </div>
+                <div class="form-full">
+                    <label>Dietary Tags</label>
+                    <div id="dietTagOptions" class="tag-options"></div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" data-close="itemModal">Cancel</button>
+                <button type="submit" class="primary-btn">Save Menu Item</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
